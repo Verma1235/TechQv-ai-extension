@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "TechQv Ai",
+  "version": "1.0.0",
+  "description": "An ai aggent that helps to give answer the question upon screen and on techqv plateform it acts as ai agent",
+  "icons": {
+    "16": "img/icon.png",
+    "48": "img/icon.png",
+    "128": "img/icon.png"
+  },
+  "permissions": ["scripting", "activeTab", "storage", "tabs"],
+
+  "action": {
+    "default_popup": "src/index.html",
+    "default_icon": "img/icon.png"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["js/content.js"],
+      "css": ["css/style.css"]
+
+    }
+  ],
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "options_page": "src/options.html",
+  "host_permission": ["<all_urls>"],
+  "web_accessible_resources": [
+    {
+      "resources": ["img/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
